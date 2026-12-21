@@ -213,6 +213,11 @@ class GoogleScholarPlugin extends GenericPlugin
             }
         }
 
+        // JATS XML; OPS has no public JATS download
+        if ($applicationName == 'ojs2' && ($jatsUrl = Repo::jats()->getPublicJatsUrl($request, $context, $publication))) {
+            $templateMgr->addHeader('googleScholarXmlUrl', '<meta name="citation_xml_url" content="' . htmlspecialchars($jatsUrl) . '"/>');
+        }
+
         // Citations
         $citations = $publication->getData('citations') ?? [];
         Hook::call('GoogleScholarPlugin::references', [&$citations, $submission->getId()]);
